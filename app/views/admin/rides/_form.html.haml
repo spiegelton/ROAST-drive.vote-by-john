@@ -1,0 +1,50 @@
+= form_for [:admin, @ride] do |f|
+  - if @ride.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@ride.errors.count, "error")} prohibited this ride from being saved:"
+      %ul
+        - @ride.errors.full_messages.each do |msg|
+          %li= msg
+
+  .col-sm-8.field
+    = f.label :name
+    = f.text_field :name, autofocus: true, class: 'form-control', maxlength: 50
+
+  .col-sm-8.field
+    = f.label :from_address
+    = f.text_field :from_address, class: 'form-control', required: true, maxlength: 100
+
+  .col-sm-8.field
+    = f.label :from_city_state
+    = f.text_field :from_city_state, class: 'form-control', required: true, autocomplete: :off, maxlength: 40
+
+  .col-sm-8.field
+    = f.label :to_address
+    = f.text_field :to_address, class: 'form-control', required: false, maxlength: 100
+
+  .col-sm-8.field
+    = f.label :to_city_state
+    = f.text_field :to_city_state, class: 'form-control', required: false, autocomplete: :off, maxlength: 40
+
+  .col-sm-8.field
+    = f.label :pickup_at
+    = f.datetime_select :pickup_at, ampm: true
+
+  .col-sm-8.field
+    = f.label :ride_zone
+    = f.select :ride_zone_id, RideZone.all.map {|ride_zone| [ride_zone.name.titleize, ride_zone.id]}, {prompt: 'None Assigned'}
+
+  .col-sm-8.field
+    = f.label :additional_passengers
+    = f.select :additional_passengers, 0..5, {prompt: 'None Assigned'}
+
+  .col-sm-8.field
+    = f.label :special_requests
+    = f.text_area :special_requests, class: 'form-control', maxlength: 100
+
+  .col-sm-8.field
+    = f.label :status
+    = f.select :status, Ride.statuses.keys.map {|status| [status.titleize, status]}, {prompt: 'None Selected'}
+
+  .col-sm-8.actions
+    = f.submit t(:save), class: 'btn btn-primary', disable_with: "#{t(:saving)}…"

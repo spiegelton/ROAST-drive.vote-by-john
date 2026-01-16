@@ -1,0 +1,45 @@
+:css
+  .notify { margin-bottom: 4px; }
+  .field { margin-top: 15px; }
+  td { vertical-align: top;}
+  label { margin-top: 10px; font-weight: normal;}
+
+.col-sm-8.field{style: 'margin-top: -20px; margin-bottom: -10px;'}
+  - if current_user.has_required_fields?
+    %h2 Edit #{link_to @user.name, @user}
+
+  - else
+    %b{style: 'font-size: 16px;'}
+      #{t(:thanks)}!
+    %br
+    = t(:need_more_info)
+
+  - if @user.errors.any?
+    #error_explanation
+      %h2= "#{pluralize(@user.errors.count, "error")} prohibited this user from being saved:"
+      %ul
+        - @user.errors.full_messages.each do |msg|
+          %li= msg
+
+= render 'form'
+
+:javascript
+  $( function() {
+    var addressPicker = new AddressPicker({autocompleteService: {types: ['(cities)'], componentRestrictions: {country: 'US'}}});
+
+    $('#user_city_state').typeahead({minLength: 0}, {
+      displayKey: 'description',
+      source: addressPicker.ttAdapter(),
+      display: function(data){
+        var city_state = data.description.split(',');
+        return city_state[0] + ', ' + city_state[1];
+      }
+    });
+
+    addressPicker.bindDefaultTypeaheadEvent($('#user_city_state'));
+    $(addressPicker).on('addresspicker:selected', function (event, result) {
+      var city_state = result.address().split(',');
+      $('#user_city').val( city_state[0] );
+      $('#user_state').val( city_state[1] );
+    });
+  })

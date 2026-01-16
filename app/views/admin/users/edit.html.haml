@@ -1,0 +1,6 @@
+= render 'admin/nav', {active: 'users'}
+
+%h2
+  Edit #{link_to @user.name, @user}
+
+= render 'form'

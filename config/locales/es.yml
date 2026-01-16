@@ -1,0 +1,215 @@
+# Files in the config/locales directory are used for internationalization
+# and are automatically loaded by Rails. If you want to use locales other
+# than English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t 'hello'
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t('hello') %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more, please read the Rails Internationalization guide
+# available at http://guides.rubyonrails.org/i18n.html.
+
+es:
+  yes: 'Sí'
+  no: 'No'
+  or: 'no estas seguro?'
+  hi: 'Hola'
+  thanks: 'Gracias'
+  name: 'Nombre'
+  full_name: 'Nombre'
+  drivers_license: "Licencia de conducir"
+  vehicle_description: 'Describir su vehículo (por ejemplo, blanco toyota camry)'
+  vehicle_license_plate: 'Placa'
+  save: 'Guardar'
+  volunteer_to_drive: 'Voluntario para conducir'
+  saving: 'Guardiendo'
+
+  drive_the_vote: 'Conduzca el voto'
+  logo_filename: 'dtv-logo-260w-esp.png'
+  home: 'Inicio'
+  faq: 'Preguntas más frecuentes'
+  about: '¿Quiénes somos?'
+  click_here: 'Clic aquí'
+  to_be_notified: 'para ser notificado'
+  learn_more: 'Aprenda más'
+  contact: 'Contacto'
+  your_profile: 'Su perfil'
+  your_settings: 'Sus ajustes'
+  short_description: |
+    paseos gratuitos a las urnas el día de las elecciones
+  long_description: |
+    Impulsar el voto conecta los votantes que necesitan los viajes con los conductores voluntarios. Los votantes de texto a un número local para solicitar un paseo, y un conductor llega a llevarlos a su lugar de votación.
+  how_it_works: 'Cómo funciona'
+  how_it_works_copy: |
+    Los votantes enviar un texto para pedir un paseo, y conducir el voto los conecta con un conductor voluntario, que los recoge y los lleva a su lugar de votación.
+  how_to_help: 'Cómo ayudar'
+  how_to_help_copy1: 'Si usted tiene un coche y puede estar en'
+  how_to_help_copy2: 'el día de la elección, voluntario para ser un conductor! Ayudar a conseguir que los votantes a las urnas el 8 de noviembre y asegurarse de que todo el mundo tiene un voto.'
+  will_drive: "Puedo manejar"
+  will_drive_signup_description: "Conducir para votar le enviará una confirmación después de su inscripción, y se ponga en contacto antes de la elección con más información."
+  i_need_ride: "Necesito que me lleven"
+  driver: "Conductor"
+  rider: "Pasajero"
+  description: 'Descripción'
+  phone_number: 'Número Celular'
+  address: 'Dirección'
+  city: 'Ciudad'
+  city_and_state: 'Ciudad y Estado'
+  state: 'Estado'
+  zip_where_can_drive: 'Código postal donde se puede conducir'
+  languages: 'Idiomas que hablas'
+  around_what_time: 'En torno a qué hora'
+  can_drive: 'se puede conducir'
+  need_ride: 'usted necesita un paseo'
+  agree_to: 'De acuerdo con'
+
+  need_more_info: 'Necesitamos un poco más de información para que coincida con un paseo'
+  by_saving: 'Al guardar el está de acuerdo con los'
+  terms_of_service: 'términos de servicio'
+
+  almost_done: 'Casi termino'
+  just_sign_up: 'sólo tiene que registrarse'
+  sign_in: "Iniciar sesión"
+  signing_in: "Iniciarando…"
+  sign_out: 'Cerrar sesión'
+  users: 'usuarios'
+  complete_registration: 'Por favor completar su registro para que podamos encontrar una coincidencia'
+
+  will_contact: "¡Gracias! Cerca de la elección nos pondremos en contacto con usted para ayudarle a cabo."
+  help_others: "Ayudar a otros a conducir el voto!"
+  share_on_twitter: "Compartir en Twitter"
+  share_on_facebook: "Compartir en Facebook"
+
+  fill_out_profile: 'Crear un perfil'
+  get_matched_to_drivers: "Consigue emparejado a los conductores"
+  get_matched_to_passengers: "Consigue emparejado a los pasajeros"
+  get_matched_general: "Consigue emparejado con los conductores o pasajeros"
+  get_matched: "Consigue emparejado con los conductores o pasajeros"
+  confirm: "Confirmar con mensajes de texto / teléfono"
+  got_it: "LO TENGO"
+
+  what_is_your_name: '¡Gracias! ¿Cuál es su nombre?'
+  empty_need_name: 'Lo sentimos, por favor, responda con su nombre'
+  bot_stalled: 'Alguien se pondrá en contacto en breve'
+  what_is_pickup_location: 'Hola %{name}. ¿Dónde desea ser recogido - dirección y la ciudad?'
+  ride_too_far: 'Esa dirección es demasiado lejos. Por favor, inténtelo de nuevo.'
+  too_many_addresses: 'Demasiados partidos! Por favor, responda todas las direcciones y ciudad específica o responder "no sé" o "omitir"'
+  no_address_match: 'Dirección no encontrada. Por favor, responda todas las direcciones y ciudad específica o responder "no sé" o "omitir"'
+  what_is_destination_location: '¿Dónde quieres ir - la dirección y la ciudad? Si no está seguro, responder "no sé" o "omitir"'
+  are_you_going_from_to: "¡Dar una buena acogida! ¿Se va de %{from} al %{to}?"
+  when_do_you_want_pickup: '¿Cuándo desea ser recogido (HH:MM am/pm)?'
+  no_dest_when_do_you_want_pickup: 'Se puede trabajar con el controlador de destino. Qué cuando se desea ser recogido (HH:MM am/pm o "ahora")?'
+  confirm_address: 'Por favor confirmar la dirección es %{address}. Si/no?'
+  confirm_the_time: 'Por favor confirmar su recogida hoy a las %{time}. Si/no?'
+  invalid_time: "Eso no se ve como un buen momento. Introducir algo parecido '16:30' o 'ahora'."
+  how_many_additional: '¿Cuántas personas adicionales necesitan un paseo (0-4)?'
+  invalid_passengers: 'Por favor, responda con el número de pasajeros adicionales (0-4)'
+  any_special_requests: '¿Cuáles son sus peticiones especiales (como silla de ruedas, asientos de bebé)? O responder ninguno.'
+  thanks_will_contact: '¡Gracias! Tenemos su información y nos pondremos en contacto con usted antes de su viaje.'
+  thanks_wait_for_driver: '¡Gracias! Tenemos su información y nos pondremos en contacto con usted cuando nos encontramos con un conductor para usted.'
+  auto_confirmed_wait_for_driver: "Su viaje de Drive the Vote está programado para %{time}.  No necesitas hacer nada. Responde con 4 si necesitas hablar con alguien."
+  canceled_thanks_for_using: 'A su solicitud, su viaje ha sido cancelado. Gracias por intentar Conduzca el Voto.'
+  confirm_ride: 'Su paseo está programado para %{time}. Responda 1 para confirmar, 2 para reprogramar, 3 para cancelar, 4 para hablar con alguien.'
+  ride_not_confirmed: 'Lo siento, no escuchamos de usted. Alguien se pondrá en contacto con usted.'
+
+  # voter form
+  thanks_requesting: 'Gracias por su interés en un paseo el %{time}. Txt este número con preguntas, o enviar correo electrónico a %{email}.'
+  schedule_ride: 'Programar un viaje gratis'
+  can_text_to: 'On day scheduled  rider can text for updates:'
+  to_or_from: 'hacia o desde su lugar de votación'
+  sign_in_to_edit: 'Por favor, inicie sesión para cambiar su solicitud paseo existente'
+  voter_name: 'Cuál es su nombre?'
+  voter_password: 'Introducir una contraseña (por lo menos 8 caracteres)'
+  mobile_phone_number: '¿Cuál es su número de teléfono móvil?'
+  where_to_be_picked_up: '¿Dónde desea ser recogido?'
+  where_to_be_dropped_off: '¿Dirección de destino?'
+  drop_off_city_state: 'Ciudad y estado de destino?'
+  city_for_pickup: '¿Cuál ciudad y estado?'
+  what_time_pickup: '¿A qué dia y hora?'
+  special_requests: 'Cualquier petición especial (silla de ruedas, asientos para niños)?'
+  problem_saving_ride: 'Hubo un problema al guardar la información de su'
+  found_active_request: 'Encontramos una solicitud activa - reprogramación'
+  email_address: 'Cuál es su dirección de correo electrónico?'
+  request_saved: 'Hemos salvado su solicitud paseo con los detalles a continuación:'
+  thanks_for_requesting: 'Gracias por su interés en un paseo en %{time}. Describir Número de preguntas'
+  pickup_location: 'Lugar de recogida:'
+  pickup_time: 'Hora de recogida'
+  additional_passengers: 'Pasajeros adicionales:'
+  special_requests_label: 'Solicitudes especiales:'
+  to_change_request: 'para cambiar su solicitud (sesión con la contraseña necesaria)'
+  driver_assigned: '%{name} será su conductor y está en camino - busque un %{description}'
+  driver_cleared: 'Lo sentimos, el conductor tuvo que cancelar. Estamos en busca de otro conductor.'
+
+  # https://gist.github.com/jordigg/30fe17c6328d5deab9ec
+  devise:
+    confirmations:
+      confirmed: "Su cuenta ha sido confirmada."
+      send_instructions: "Recibirá un correo electrónico en unos minutos con instrucciones sobre cómo restablecer su contraseña."
+      send_paranoid_instructions: "Si su correo electrónico existe en nuestra base de datos recibirás un correo electrónico en unos minutos con instrucciones sobre cómo reiniciar su contraseña."
+    failure:
+      already_authenticated: "Ya ha sido identificado."
+      inactive: "su cuenta aún no ha sido activada."
+      invalid: "%{authentication_keys} o contraseña inválidos."
+      locked: "Su cuenta ha sido bloqueada."
+      not_found_in_database: "Correo o contraseña inválidos."
+      timeout: "su sesión ha expirado, por favor identifíquese de nuevo para continuar."
+      unauthenticated: "Necesita iniciar sesión o registrarse para continuar."
+      unconfirmed: "Debe confirmar su cuenta para continuar."
+    mailer:
+      confirmation_instructions:
+        subject: "Instrucciones de confirmación"
+      reset_password_instructions:
+        subject: "Instrucciones para restablecer su contraseña"
+      unlock_instructions:
+        subject: "Instrucciones de desbloqueo"
+    omniauth_callbacks:
+      failure: "No se le ha podido autorizar de %{kind} debido a \"%{reason}\"."
+      success: "Identificado correctamente de %{kind}."
+    passwords:
+      no_token: "No puede acceder a esta página sino es por medio de un enlace para restablecer contraseña. Si ha accedido desde el enlace para restablecer la contraseña, asegúrese de que la URL esté completa."
+      send_instructions: "Recibirá un correo electrónico con instrucciones sobre cómo restablecer su contraseña en unos minutos."
+      send_paranoid_instructions: "Si su correo electrónico existe en nuestra base de datos, recibira un enlace para restablecer la contraseña en unos minutos."
+      updated: "Su contraseña ha cambiado correctamente. Ha sido identificado correctamente."
+      updated_not_active: "Su contraseña se ha cambiado correctamente."
+    registrations:
+      destroyed: "¡Adiós! Su cuenta ha sido cancelada. Esperamos volver a verle pronto."
+      signed_up: "¡Bienvenido! Usted ha sido identificado."
+      signed_up_but_inactive: "Se ha registrado correctamente, pero no ha podido iniciar sesión porque su cuenta no ha sido activada."
+      signed_up_but_locked: "Se ha registrado correctamente, pero no ha podido iniciar sesión porque su cuenta está bloqueada."
+      signed_up_but_unconfirmed: "Se le ha enviado un mensaje con un enlace de confirmación. Por favor visite el enlace para activar su cuenta."
+      update_needs_confirmation: "Ha actualizado su cuenta correctamente, sin embargo necesitamos verificar su nueva cuenta de correo. Por favor revise su correo electrónico y visite el enlace para finalizar la confirmación de su nueva dirección de correo electrónico."
+      updated: "Ha actualizado su cuenta correctamente."
+    sessions:
+      signed_in: "Ha iniciado sesión satisfactoriamente."
+      signed_out: "Ha cerrado la sesión satisfactoriamente."
+      already_signed_out: "Ha cerrado la sesión satisfactoriamente."
+    unlocks:
+      send_instructions: "Recibira un correo electrónico en unos minutos con instrucciones sobre cómo desbloquear su cuenta."
+      send_paranoid_instructions: "Si su cuenta existe, recibira un correo electrónico en unos minutos con instrucciones sobre cómo desbloquear su cuenta."
+      unlocked: "Su cuenta ha sido desbloqueada. Por favor inicie sesión para continuar."
+  errors:
+    messages:
+      already_confirmed: "ya ha sido confirmado, por favor intente iniciar sesión."
+      confirmation_period_expired: "necesita ser confirmado en %{period}, por favor vuelva a solicitarla."
+      expired: "ha expirado, por favor vuelva a solicitarla."
+      not_found: "no se ha encontró."
+      not_locked: "no estaba bloqueado."
+      not_saved:
+        one: "1 error impidió que este %{resource} fuese guardado:"
+        other: "%{count} errores impidieron que este %{resource} fuese guardado:"
+
+  date:
+      order:
+        - :day
+        - :month
+        - :year

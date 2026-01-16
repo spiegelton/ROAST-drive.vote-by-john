@@ -1,0 +1,46 @@
+%h3.dispatch
+  = @ride_zone.name
+
+  %span.dispatch-links{style: 'border: 0px solid red;'}
+    = @ride_zone.phone_number.phony_formatted(normalize: :US, spaces: '-')
+    &nbsp; · &nbsp;
+
+
+    = (action_name == 'show') ? "<b>Dashboard</b>".html_safe : link_to('Dashboard', dispatch_path(@ride_zone.slug))
+    &nbsp; · &nbsp;
+
+    = (action_name == 'drivers') ? "<b>Drivers</b> (#{@active_driver_count}/#{@driver_count})".html_safe : link_to("Drivers (#{@active_driver_count}/#{@driver_count})", drivers_dispatch_path(@ride_zone.slug))
+    &nbsp; · &nbsp;
+    
+    = (action_name == 'rides') ? "<b>Rides</b>".html_safe : link_to("Rides", rides_dispatch_path(@ride_zone.slug))
+    
+    &nbsp; · &nbsp;
+
+    = (action_name == 'map') ? "<b>Large Map</b>".html_safe : link_to('Large map', map_dispatch_path(@ride_zone.slug))
+    &nbsp; · &nbsp;
+
+    = link_to 'Schedule a ride', get_a_ride_path(@ride_zone.slug), target: '_blank'
+    &nbsp; · &nbsp;
+
+    = link_to 'Poll finder', 'https://gttp.votinginfoproject.org/', target: '_blank'
+    &nbsp; · &nbsp;
+
+    %a.dispatch-xtras.glyphicon.glyphicon-cog{ 'data-toggle': "popover" }
+
+:javascript
+  $(function () {
+    var content = "#{j( link_to 'Driver volunteer form', volunteer_to_drive_for_zone_path(@ride_zone.slug), target: '_blank')}";
+
+    content += "<div class='disp-extras'>";
+    content += "#{j( link_to 'Driver app', driving_index_path, target: '_blank')}";
+    content += "</div>";
+    
+    content += "<div class='disp-extras'>";
+    content += "#{j( link_to @ride_zone.bot_disabled ? 'Enable Bot' : 'Disable Bot', '', onclick: 'dispatchController.toggleBotDisabled(); return false;', class: 'disp-bot-disable') }";
+    content += "</div>";
+
+    $('.dispatch-xtras').popover({
+      placement: 'bottom',
+      html: true,
+      content: content})
+  })
