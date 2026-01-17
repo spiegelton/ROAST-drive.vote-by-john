@@ -1,0 +1,155 @@
+# Files in the config/locales directory are used for internationalization
+# and are automatically loaded by Rails. If you want to use locales other
+# than English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t 'hello'
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t('hello') %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more, please read the Rails Internationalization guide
+# available at http://guides.rubyonrails.org/i18n.html.
+
+en:
+  activerecord:
+    attributes:
+      ride:
+        from_address: "Address for pickup"
+
+  yes: 'Yes'
+  no: 'No'
+  or: 'not sure?'
+  hi: 'Hi'
+  thanks: 'Thanks'
+  name: 'Name'
+  full_name: 'Full name'
+  drivers_license: "Driver's license number"
+  vehicle_description: 'Describe your vehicle (e.g. white toyota camry)'
+  vehicle_license_plate: 'License plate'
+  save: 'Save'
+  volunteer_to_drive: 'Volunteer to drive'
+  saving: 'Saving'
+
+  drive_the_vote: 'Drive the Vote'
+  logo_filename: 'dtv-logo-260w-eng.png'
+  home: 'Home'
+  faq: 'faq'
+  about: 'About'
+  click_here: 'Click here'
+  to_be_notified: 'to be notified'
+  learn_more: 'Learn more'
+  contact: 'Contact'
+  your_profile: 'Your profile'
+  your_settings: 'Your settings'
+  short_description: |
+    free rides to and from the polls on election day.
+  long_description: |
+    Drive the Vote connects voters who need free rides with volunteer drivers. Voters text a local number to request a ride, and a driver arrives to take them to their voting place.
+  how_it_works: 'How it Works'
+  how_it_works_copy: |
+    Voters send a text or register online to request a ride, and Drive the Vote connects them with a volunteer driver, who picks them up and takes them to their polling place.
+  how_to_help: 'How to Help'
+  how_to_help_copy1: 'If you have a car and can be in'
+  how_to_help_copy2:  'on election day, volunteer to be a driver! Help get voters to the polls on November 6th and make sure everyone has a vote.'
+  will_drive: "Volunteer to Drive"
+  will_drive_signup_description: "Drive the Vote will send you a confirmation after you sign up, and contact you before the election with more information."
+  i_need_ride: "Request a Ride"
+  driver: 'Driver'
+  rider: 'Rider'
+  description: 'Description'
+  phone_number: 'Cell phone'
+  address: 'Address'
+  city: 'City'
+  city_and_state: 'City and State'
+  state: 'State'
+  zip_where_can_drive: 'Zip where you can drive'
+  languages: 'Languages you speak'
+  around_what_time: 'Around what time'
+  can_drive: 'can you drive'
+  need_ride: 'do you need a ride'
+  agree_to: 'Agree to'
+
+  need_more_info: 'We need a little more info to match you with a ride'
+  by_saving: 'By saving you are agreeing to the'
+  terms_of_service: 'terms of service'
+
+  almost_done: 'Almost done'
+  just_sign_up: 'just sign up'
+  sign_in: "Sign in"
+  signing_in: "Signing in…"
+  sign_out: 'Sign out'
+  users: 'users'
+  complete_registration: 'Please complete your registration so we can find a match'
+
+  will_contact: "Thanks! Near the election we'll contact you with more details."
+  help_others: "Help others Drive the Vote!"
+  share_on_twitter: "Share on Twitter"
+  share_on_facebook: "Share on Facebook"
+
+  fill_out_profile: 'Fill out a quick profile'
+  get_matched_to_drivers: "Get matched to drivers"
+  get_matched_to_passengers: "Get matched to passengers"
+  get_matched_general: "Get matched to drivers or passengers"
+  confirm: "Confirm with text messages/phone calls"
+  got_it: "GOT IT"
+
+  what_is_your_name: 'Thanks! What is your name?'
+  empty_need_name: "Sorry, I didn't get a response. What is your name?"
+  bot_stalled: "Someone will assist you shortly."
+  what_is_pickup_location: 'Hello %{name}. Where do you want to be picked up - address and city?'
+  ride_too_far: 'That address is too far away. Please try again.'
+  too_many_addresses: "Too many matches! Please reply with specific address and city or reply \"don't know\" or \"skip\"."
+  no_address_match: "Address not found. Please reply with specific address and city or reply \"don't know\" or \"skip\"."
+  what_is_destination_location: "Where do you want to go - address and city? If not sure, reply \"don't know\" or \"skip\"."
+  are_you_going_from_to: 'Welcome back! Reply "human" at any time to chat with a person. Are you going from %{from} to %{to}?'
+  when_do_you_want_pickup: 'When do you want to be picked up (HH:MM am/pm)?'
+  no_dest_when_do_you_want_pickup: 'You can work out destination with your driver. When do you want to be picked up (HH:MM am/pm or "now")?'
+  confirm_address: 'Please confirm the address is %{address}. Yes/no?'
+  confirm_the_time: 'Please confirm pickup today at %{time}. Yes/no?'
+  invalid_time: "That doesn't look like a good time or it's passed. Enter something like 4:30pm or 'now'"
+  how_many_additional: 'Besides you, how many additional people need a ride (0-4)?'
+  invalid_passengers: 'Please reply with number of additional passengers (0-4)'
+  any_special_requests: 'What are your special requests (like wheelchair, car seats)? Or reply none.'
+  thanks_will_contact: 'Thank you! We have your info and will contact you before your ride.'
+  thanks_wait_for_driver: 'Thank you! We have your info and will contact you when we find a driver for you.'
+  auto_confirmed_wait_for_driver: "Your Drive the Vote ride is scheduled for %{time}. You don't need to do anything. Reply with 4 if you need to speak to someone."
+  canceled_thanks_for_using: 'At your request, your ride has been canceled. Thanks for trying Drive the Vote'
+  confirm_ride: 'Your Drive the Vote ride is scheduled for %{time}. Reply 1 to confirm, 2 to reschedule, 3 to cancel, 4 to speak to someone'
+  ride_not_confirmed: 'Sorry we did not hear from you. Someone will contact you.'
+
+  # voter form
+  schedule_ride: 'Schedule a free ride'
+  can_text_to: 'On day scheduled  rider can text for updates:'
+  to_or_from: 'to or from your voting place'
+  sign_in_to_edit: 'Please sign in to change your existing ride request'
+  voter_name: 'What is your name?'
+  voter_password: 'Enter a password (at least 8 characters)'
+  mobile_phone_number: 'What is your mobile/cell phone number?'
+  where_to_be_picked_up: 'Address for pickup?'
+  where_to_be_dropped_off: 'Destination address?'
+  drop_off_city_state: 'Destination city and state'
+  city_for_pickup: 'What city and state?'
+  what_time_pickup: 'What day and time?'
+  special_requests: 'Any special requests (wheelchair, child seats)?'
+  problem_saving_ride: 'There was a problem saving your ride information'
+  already_existing_ride: 'We found an existing request from you, showing it below'
+  email_address: 'What is your email address?'
+  request_saved: 'We have saved your ride request with the details below:'
+  found_active_request: 'We found an active request - rescheduling'
+  thanks_for_requesting: "Thank you for requesting a ride on %{time}. We'll send a reminder text before your ride arrives. Email %{email} if you have questions."
+  pickup_location: 'Pickup location:'
+  pickup_time: 'Pickup time:'
+  additional_passengers: 'Additional passengers:'
+  special_requests_label: 'Special requests:'
+  to_change_request: 'to change your request (sign in with password required)'
+  driver_assigned: '%{name} will be your driver and is on the way - look for a %{description}'
+  driver_cleared: 'Sorry, your driver had to cancel. We are looking for another driver.'

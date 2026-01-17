@@ -1,0 +1,570 @@
+// Wrapper for different kinds of maps. Currently supports
+// OpenStreetMap via Leaflet with Stamen tiles, and Google Maps.
+// To use Google, provide google_api_key in args parameter.
+// Loaded map is passed to callback when ready for use.
+"use strict";
+
+function Mapp(element, callback, args)
+{
+  // 3rd-party map instances - exactly one of these should be defined.
+  this._gmap = null;
+  this._lmap = null;
+
+  // List of map markers.
+  this._markers = [];
+
+  // Keep track of the number of markers that are off the map
+  this._outOfBoundsCount = 0;
+
+  // Reference to the out of bounds message element and button
+  this._outOfBoundsMessageEl = document.getElementById('out-of-bounds-message');
+  this._mapControls = document.getElementById('dispatch-map-controls');
+
+  var self = this;
+  document.getElementById('show-all-pins').addEventListener('click', function() {
+    self._updateMapBoundsIfNeeded()
+  })
+
+  var view = {
+    lat: (args && args.lat || 37.77073),
+    lon: (args && args.lon || -122.43020),
+    zoom: (args && args.zoom || 16)
+  };
+
+  if(args && args.google_api_key) {
+    this._loadGoogleMap(element, view, callback, args.google_api_key);
+
+  } else {
+    this._loadLeafletMap(element, view, callback);
+  }
+}
+
+// Built-in icon options.
+Mapp.icons = {
+  driver:  {w: 24, h: 24, url: "<%= asset_path('driver-available.svg')%>"},
+  poll:    {w: 30, h: 45, url: "<%= asset_path('icon-poll.svg')%>"},
+  open_driver: {w: 24, h: 24, url: "<%= asset_path('driver-available.svg')%>"},
+  assigned_driver: {w: 24, h: 24, url: "<%= asset_path('driver-assigned.svg')%>"},
+  driving_driver: {w: 24, h: 24, url: "<%= asset_path('driver-driving.svg')%>"},
+  waiting_assignment: {w: 16, h: 32, url: "<%= asset_path('rider-needs-driver.svg')%>"},
+  overdue_assignment: {w: 16, h: 32, url: "<%= asset_path('rider-assignment-overdue.svg')%>"},
+  waiting_pickup: {w: 16, h: 32, url: "<%= asset_path('rider-waiting-for-pickup.svg')%>"},
+  overdue_pickup: {w: 16, h: 32, url: "<%= asset_path('rider-pickup-overdue.svg')%>"},
+
+  // Used when no other icon is provided.
+  default: {w: 30, h: 45, url: "<%= asset_path('/icon-default.svg')%>"}
+};
+
+Mapp.prototype = {
+
+  // Add a marker with an optional text-only popup.
+  // Returns the new marker ID.
+  addMarker: function(lat, lon, icon, name, href)
+  {
+    var marker,
+      content = this._prepareMarkerContent(name, href),
+      _icon = (icon || Mapp.icons.default);
+
+    if(this._gmap) {
+      marker = this._addGoogleMarker(lat, lon, _icon, name, content);
+
+    } else if(this._lmap) {
+      marker = this._addLeafletMarker(lat, lon, _icon, name, content);
+
+    } else {
+      throw "There's no place to put the marker yet";
+    }
+
+    // Return index of the marker as the ID
+    var id = this._markers.push(marker) - 1;
+    this._checkMarkerBounds()
+    return id;
+  },
+
+  // Update an existing marker with an optional text-only popup.
+  updateMarker: function(id, lat, lon, icon, name, href)
+  {
+    var marker = this._markers[id],
+      content = this._prepareMarkerContent(name, href),
+      _icon = (icon || Mapp.icons.default);
+
+    if(marker && this._gmap) {
+      this._updateGoogleMarker(marker, lat, lon, _icon, name, content);
+
+    } else if(marker && this._lmap) {
+      this._updateLeafletMarker(marker, lat, lon, _icon, name, content);
+
+    } else if(marker) {
+      throw "There's no place to update the marker yet";
+    }
+    this._checkMarkerBounds()
+  },
+
+  // Remove an existing marker
+  removeMarker: function(id)
+  {
+    var marker = this._markers[id];
+
+    if (marker && this._gmap) {
+      marker.setMap(null);
+    }
+    // todo: leaflet remove
+
+    this._markers[id] = null;
+    this._checkMarkerBounds()
+  },
+
+  visibleMarker: function(id, visible)
+  {
+    var marker = this._markers[id];
+
+    if (marker && this._gmap) {
+      if (visible)
+        marker.setMap(this._gmap);
+      else
+        marker.setMap(null);
+    }
+    // todo: leaflet
+  },
+
+  animateMarker: function(id)
+  {
+    var marker = this._markers[id];
+
+    if (marker && this._gmap) {
+      marker.setAnimation(google.maps.Animation.BOUNCE);
+    }
+    // todo: leaflet
+  },
+
+  unanimateMarker: function(id)
+  {
+    var marker = this._markers[id];
+
+    if (marker && this._gmap) {
+      marker.setAnimation(null);
+    }
+    // todo: leaflet
+  },
+
+  _prepareMarkerContent: function(name, href)
+  {
+    var content;
+
+    if(href && name) {
+      content = document.createElement('a');
+      content.appendChild(document.createTextNode(name));
+      content.href = href;
+    } else if(name) {
+      content = document.createTextNode(name);
+    }
+
+    return content;
+  },
+
+  _addGoogleMarker: function(lat, lon, icon, title, content)
+  {
+    var gmap = this._gmap,
+       gicon = {url: icon.url,
+         size: {width: icon.w, height: icon.h},
+         anchor: {x: icon.w/2, y: icon.h},
+         scaledSize: new google.maps.Size(icon.w, icon.h),
+         labelOrigin: {x: icon.w/2, y: 0}},
+      gmarker = new google.maps.Marker({
+        position: {lat: lat, lng: lon},
+        icon: gicon,
+        map: gmap,
+        title: title
+      });
+
+    if(content) {
+      var infowindow = new google.maps.InfoWindow({content: content}),
+        listener = function() { infowindow.open(gmap, gmarker) };
+
+      // Keep a reference to this so it can be updated later.
+      gmarker.set('wrapper:listener', gmarker.addListener('click', listener));
+    }
+
+    return gmarker;
+  },
+
+  _addLeafletMarker: function(lat, lon, icon, title, content)
+  {
+    var licon = L.icon({iconUrl: icon.url,
+        iconSize: [icon.w, icon.h],
+        iconAnchor: [icon.w/2, icon.h],
+        popupAnchor: [0, -icon.h]}),
+      lmarker = L.marker([lat, lon], {icon: licon, title: title}).addTo(this._lmap);
+
+    if(content) {
+      lmarker.bindPopup(content);
+    }
+
+    return lmarker;
+  },
+
+  _updateGoogleMarker: function(gmarker, lat, lon, icon, title, content)
+  {
+    var gmap = this._gmap,
+      gicon = {url: icon.url,
+        size: {width: icon.w, height: icon.h},
+        anchor: {x: icon.w/2, y: icon.h},
+        scaledSize: new google.maps.Size(21, 34),
+        labelOrigin: {x: icon.w/2, y: 0}};
+
+    if(gmarker.get('wrapper:listener'))
+    {
+      google.maps.event.removeListener(gmarker.get('wrapper:listener'));
+    }
+
+    if(content) {
+      var infowindow = new google.maps.InfoWindow({content: content}),
+        listener = function() { infowindow.open(gmap, gmarker) };
+
+      // Keep a reference to this so it can be updated later.
+      gmarker.set('wrapper:listener', gmarker.addListener('click', listener));
+    }
+
+    gmarker.setIcon(gicon);
+    gmarker.setTitle(title);
+    gmarker.setPosition({lat: lat, lng: lon});
+
+  },
+
+  _updateLeafletMarker: function(lmarker, lat, lon, icon, title, content)
+  {
+    var licon = L.icon({iconUrl: icon.url,
+      iconSize: [icon.w, icon.h],
+      iconAnchor: [icon.w/2, icon.h],
+      popupAnchor: [0, -icon.h]});
+
+    lmarker.setIcon(licon);
+    lmarker.setLatLng([lat, lon]);
+    lmarker.unbindPopup();
+    lmarker.bindPopup(content);
+    lmarker.update();
+
+    // ugly hack, may not work in the future.
+    lmarker._icon.title = title;
+  },
+
+  _loadGoogleMap: function(element, view, callback, api_key)
+  {
+    var self = this;
+    if(!window.google || !window.google.maps.Map)
+    {
+      // Include script for Google Maps, see:
+      // https://developers.google.com/maps/documentation/javascript/tutorial
+
+      var script = document.createElement('script');
+      script.setAttribute('src', 'https://maps.googleapis.com/maps/api/js?key='+api_key);
+      document.head.appendChild(script);
+    }
+
+    function awaitGoogleMap(map, element, view, callback)
+    {
+      // Wait another 50msec if Google Maps is not loaded.
+      if(!window.google || !window.google.maps.Map) {
+        return window.setTimeout(awaitGoogleMap, 50, map, element, view, callback);
+      }
+
+      // Set default view, and turn off scrollwheel zoom.
+      var opts = {
+        center: {lat: view.lat, lng: view.lon},
+        zoom: view.zoom,
+        scrollwheel: false,
+        mapTypeControl: false,
+        streetViewControl: false,
+        zoomControlOptions: {position: google.maps.ControlPosition.TOP_RIGHT},
+        styles: [
+                  {
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#f5f5f5"
+                      }
+                    ]
+                  },
+                  {
+                    "elementType": "labels.icon",
+                    "stylers": [
+                      {
+                        "visibility": "off"
+                      }
+                    ]
+                  },
+                  {
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#616161"
+                      }
+                    ]
+                  },
+                  {
+                    "elementType": "labels.text.stroke",
+                    "stylers": [
+                      {
+                        "color": "#f5f5f5"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "administrative.land_parcel",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#bdbdbd"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "poi",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#eeeeee"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "poi",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#757575"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "poi.park",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#e5e5e5"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "poi.park",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#9e9e9e"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "road",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#ffffff"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "road.arterial",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#757575"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "road.highway",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#dadada"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "road.highway",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#616161"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "road.local",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#9e9e9e"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "transit.line",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#e5e5e5"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "transit.station",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#eeeeee"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "water",
+                    "elementType": "geometry",
+                    "stylers": [
+                      {
+                        "color": "#c9c9c9"
+                      }
+                    ]
+                  },
+                  {
+                    "featureType": "water",
+                    "elementType": "labels.text.fill",
+                    "stylers": [
+                      {
+                        "color": "#9e9e9e"
+                      }
+                    ]
+                  }
+                ]
+      };
+
+      map._gmap = new google.maps.Map(element, opts);
+      // after pan and/or zoom, check bounds again
+      google.maps.event.addListener(map._gmap, 'idle', function() {
+        self._checkMarkerBounds()
+      });
+      callback(map);
+    }
+
+    awaitGoogleMap(this, element, view, callback);
+  },
+
+  _loadLeafletMap: function(element, view, callback)
+  {
+    var self = this;
+    if(!window.L || !window.L.map)
+    {
+      // Include script and stylesheets for Leaflet, see:
+      // http://leafletjs.com/examples/quick-start.html
+
+      var script = document.createElement('script'),
+        link = document.createElement('link');
+
+      script.setAttribute('src', 'https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.js');
+      link.setAttribute('href', 'https://npmcdn.com/leaflet@1.0.0-rc.3/dist/leaflet.css');
+      link.setAttribute('rel', 'stylesheet');
+
+      document.head.appendChild(script);
+      document.head.appendChild(link);
+    }
+
+    function awaitLeaflet(map, element, view, callback)
+    {
+      // Wait another 50msec if Leaflet is not loaded.
+      if(!window.L || !window.L.map) {
+        return window.setTimeout(awaitLeaflet, 50, map, element, view, callback);
+      }
+
+      // Set default view, and turn off scrollwheel zoom.
+      var opts = {
+        center: [view.lat, view.lon],
+        zoom: view.zoom,
+        scrollWheelZoom: false,
+        zoomControl: false
+      };
+
+      map._lmap = L.map(element, opts);
+      L.control.zoom({position: 'topright'}).addTo(map._lmap);
+
+      // Add Stamen tile layer.
+      L.tileLayer('http://tile.stamen.com/toner-lite/{z}/{x}/{y}@2x.png', {
+        attribution: 'Map tiles by <a href="http://stamen.com">Stamen Design</a>, under <a href="http://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>. Data by <a href="http://openstreetmap.org">OpenStreetMap</a>, under <a href="http://www.openstreetmap.org/copyright">ODbL</a>.',
+        maxZoom: 18
+      }).addTo(map._lmap);
+
+      // after pan and/or zoom, check bounds again
+      map._lmap.on('moveend', function() {
+        self._checkMarkerBounds()
+      });
+
+      callback(map);
+    }
+
+    awaitLeaflet(this, element, view, callback);
+  },
+
+  _checkMarkerBounds: function() {
+    var map = this._gmap ? this._gmap : this._lmap;
+    var outOfBoundsCount = 0;
+    if(this._gmap) {
+      var bounds = this._gmap.getBounds();
+      if (bounds) {
+        for (var i = 0; i < this._markers.length; i++) {
+          var marker = this._markers[i];
+          if (marker) {
+            if (!bounds.contains(marker.getPosition())) outOfBoundsCount++;
+          }
+        }
+      }
+    } else if(this._lmap) {
+      var bounds = this._lmap.getBounds()
+      if (bounds) {
+        for (var i = 0; i < this._markers.length; i++) {
+          var marker = this._markers[i];
+          // check to see if we have one, since remove just sets it to null
+          if (marker) {
+            if (!bounds.contains(marker.getLatLng())) outOfBoundsCount++;
+          }
+        }
+      }
+    }
+    this._outOfBoundsCount = outOfBoundsCount;
+    var message = '';
+    if (outOfBoundsCount > 0) {
+       message = outOfBoundsCount + ' out of view';
+    }
+    this._mapControls.style.display = (outOfBoundsCount > 0) ? 'block' : 'none';
+    this._outOfBoundsMessageEl.textContent = message;
+  },
+
+  _updateMapBoundsIfNeeded: function() {
+    if (this._outOfBoundsCount > 0) {
+      var maxAutoZoom = 17;
+      var map = this._gmap ? this._gmap : this._lmap;
+      if(this._gmap) {
+        var bounds = new google.maps.LatLngBounds();
+        if (bounds) {
+          for (var i = 0; i < this._markers.length; i++) {
+            var marker = this._markers[i];
+            if (marker) {
+              bounds.extend(marker.getPosition());
+            }
+          }
+          this._gmap.fitBounds(bounds);
+        }
+      } else if(this._lmap) {
+        var group = new L.featureGroup(this._markers);
+        var bounds = group.getBounds();
+        if (bounds) {
+          this._lmap.fitBounds(bounds);
+        }
+      }
+      if (map) {
+        var currentZoom = map.getZoom();
+        if (currentZoom > maxAutoZoom) map.setZoom(maxAutoZoom);
+        else map.setZoom(currentZoom-1) // zoom out one step for bounds padding
+      }
+    }
+  }
+
+};
