@@ -1,0 +1,28 @@
+= form_for @user, :role => 'form', :html => {:class => 'form-horizontal'}  do |f|
+  .col-sm-8.field
+    = f.label :phone_number, "#{t(:phone_number)} *"
+    = f.telephone_field :phone_number, class: 'form-control', autofocus: true, required: 'true', maxlength: 20
+
+  .col-sm-8.field
+    = f.label :address1, t(:address)
+    = f.text_field :address1, class: 'form-control', maxlength: 50
+
+  .clearfix
+
+  .col-sm-8.field
+    = f.label :city_state, "#{t(:city)} and #{t(:state)} *"
+    = f.text_field :city_state, class: 'form-control', required: 'true', maxlength: 50
+
+    -# These hidden fields
+    = f.hidden_field :city, :value => ''
+    = f.hidden_field :state, :value => ''
+
+  .col-sm-8.field
+    = f.label :description, "#{t(:vehicle_description)} *"
+    = f.text_field :description, class: 'form-control', required: 'true', maxlength: 50
+
+  .col-sm-8.field
+    = f.submit t(:save), class: 'btn btn-primary', style: 'width: 100%; margin-top: 10px;', disable_with: "#{t(:saving)}…"
+
+    .small{style: 'margin: 10px 0 50px 0;'}
+      By saving you are agreeing to the #{link_to t(:terms_of_service), terms_of_service_path, target: '_blank'}.

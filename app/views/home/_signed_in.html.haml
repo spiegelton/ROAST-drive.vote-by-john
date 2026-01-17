@@ -1,0 +1,9 @@
+.row
+  .col-sm-6.col-sm-offset-3.text-center
+    - if flash['notice'].present? && flash['notice'].downcase.include?('welcome')
+      %h4
+        Thanks!
+
+    = t(:will_contact)
+
+  = render partial: 'share'

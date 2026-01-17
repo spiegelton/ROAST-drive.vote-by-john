@@ -1,0 +1,67 @@
+= render 'admin/nav', {active: 'ride_zones'}
+
+:css
+  .popover{
+      max-width:550px;
+  }
+  .pop { color: grey; }
+  th { font-size: 16px;}
+
+%h1
+  Ride Zones
+  - if current_user.is_super_admin?
+    &nbsp;
+    %small
+      = link_to 'New Ride Zone', new_admin_ride_zone_path, class: 'btn btn-default btn-xs'
+
+%table.table-striped.admin
+  %thead
+    %tr
+      %th Name
+      %th Zip
+      %th Description
+      %th Phone number
+      %th
+
+  %tbody
+    - @ride_zones.each do |ride_zone|
+      %tr
+        %td
+          = link_to ride_zone.name, admin_ride_zone_path(ride_zone.slug)
+        %td
+          = ride_zone.zip
+        %td
+          = ride_zone.description
+        %td
+          = ride_zone.phone_number.phony_formatted(normalize: :US, spaces: '-')
+
+        %td{style: 'font-size: 13px; color: #999;'}
+          = link_to 'Dispatch', dispatch_path(ride_zone.slug), target: '_blank'
+
+          &nbsp · &nbsp;
+          = link_to 'Schedule', get_a_ride_path(ride_zone.slug), target: '_blank'
+          = link_to ' ⓘ', '#', class: 'pop', 'data-title': "#{sanitize ride_zone.name}", 'data-content': "The public URL for scheduling rides:<br>#{get_a_ride_url(ride_zone.slug)}", onclick: "return false;"
+
+          &nbsp · &nbsp;
+          = link_to 'Volunteer', volunteer_to_drive_for_zone_path(ride_zone.slug), target: '_blank'
+          = link_to ' ⓘ', '#', class: 'pop', 'data-title': "#{sanitize ride_zone.name}", 'data-content': "The public URL for recruiting drivers:<br>#{volunteer_to_drive_for_zone_url(ride_zone.slug)}", onclick: "return false;"
+
+          &nbsp · &nbsp;
+          = link_to 'Edit', edit_admin_ride_zone_path(ride_zone.slug)
+
+          &nbsp · &nbsp;
+          = link_to 'Import rides', admin_ride_zone_ride_uploads_path(ride_zone.slug)
+
+          &nbsp · &nbsp;
+          = link_to 'Export rides', admin_ride_zone_path(ride_zone.slug, format: :csv)
+
+          - if current_user.is_super_admin?
+            = link_to admin_ride_zone_path(ride_zone), :method => :delete, :data => { :confirm => 'Are you sure? You can never go back.' } do
+              %button.close{type: "button", 'aria-label': "Close", style: 'margin-left: 30px;'}
+                %span{'aria-hidden': "true"}
+                  &times;
+
+:javascript
+  $(function(){
+      $('.pop').popover({trigger: 'click', placement: 'top', html: true});
+  });

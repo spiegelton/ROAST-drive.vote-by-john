@@ -1,0 +1,58 @@
+:css
+  #user-filter { margin: 0 0 20px 0;}
+  td { font-size: 14px; }
+
+= render 'admin/nav', {active: 'users'}
+
+%h2
+  Users
+
+Filter: &nbsp;
+%select#user-filter
+  - %w{all admin dispatcher}.each do |role|
+    %option{value: role, selected: params[:"filter"] == role}
+      = role.gsub('_', ' ')
+
+= render partial: "application/admin_search", locals: { page: 'users' }
+
+%table.table-hover.admin
+  %thead
+    %tr
+      %th Name
+      %th Email
+      %th Created
+      %th Location
+      %th Roles
+      %th
+
+  %tbody
+    - @users.each do |user|
+      %tr
+        %td{style: 'font-size: 16px; max-width: 250px;'}
+          = link_to user.name, admin_user_path(user), title: user.id
+          %div{style: 'font-size: 12px; margin-top: 0px; color: #999'}
+            = user.phone_number.phony_formatted(normalize: :US, spaces: '-')
+        %td
+          = mail_to user.email, user.email, target: "_blank"
+        %td
+          = user.created_at.strftime("%-m/%-d, %-H:%M %P")
+        %td
+          #{[user.city, user.state, user.zip].reject(&:blank?).join(', ')}
+        %td
+          = user.role_names
+
+        %td{style: "font-size: 12px;"}
+          = link_to 'Edit', edit_admin_user_path(user)
+          &nbsp; · &nbsp;
+          = link_to 'Destroy', admin_user_path(user), :method => :delete, :data => { :confirm => 'Are you sure?' }
+          &nbsp; · &nbsp;
+          = link_to 'QA Clear', qa_clear_admin_user_path(user), method: :post, data: { :confirm => "This will delete all conversations, rides, and messages for this user. Are you sure that's what you want to do?" }
+
+- if @users.present?
+  %nav{'aria-label': 'pagination'}
+    = will_paginate @users #, renderer: BootstrapPagination::Rails
+
+:javascript
+  $('#user-filter').change(function() {
+    window.location.href = "/admin/users/?filter=" + $(this).val();
+  });
